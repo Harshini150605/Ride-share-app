@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Matching Rides</title>
+    <style>
+        body {
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .ride {
+            background-color: #333;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background-color: deepskyblue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Available Rides</h2>
+    {% if rides %}
+        {% for ride in rides %}
+            <div class="ride">
+                <p><strong>From:</strong> {{ ride.from_location }}</p>
+                <p><strong>To:</strong> {{ ride.to_location }}</p>
+                <p><strong>Date:</strong> {{ ride.date }}</p>
+                <p><strong>Time:</strong> {{ ride.time }}</p>
+                <p><strong>Seats Left:</strong> {{ ride.seats }}</p>
+                <p><strong>Provider:</strong> {{ ride.user.email }} ({{ ride.user.institution }})</p>
+                <p><strong>Booked By:</strong> {{ current_user.email }} ({{ current_user.institution }})</p>
+                <form method="POST" action="{{ url_for('book_ride', ride_id=ride.id) }}">
+                    <button type="submit">Book This Ride</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No matching rides found.</p>
+    {% endif %}
+</body>
+</html>
+
+
+

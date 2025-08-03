@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request a Ride</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("../static/images/background.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Request a Ride</h2>
+        <form method="POST">
+            <label for="from_location">From:</label>
+            <input type="text" name="from_location" required><br>
+            <label for="to_location">To:</label>
+            <input type="text" name="to_location" required><br>
+
+            <label for="date">Date:</label>
+            <input type="date" name="date" required><br>
+
+            <label for="time">Time</label>
+            <input type="time" name="time" required><br>
+
+            <button type="submit">Find Rides</button>
+        </form>
+    </div>
+</body>
+</html>

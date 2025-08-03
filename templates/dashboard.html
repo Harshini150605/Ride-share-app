@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - GoTogether</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url("/static/name.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .dashboard-box {
+            background-color: rgba(0, 0, 0, 0.75);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            color: #fff;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px auto;
+            background-color: #03A9F4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #0288D1;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .alert-success { background-color: #4CAF50; color: white; }
+        .alert-info { background-color: #2196F3; color: white; }
+        .alert-danger { background-color: #f44336; color: white; }
+        .alert-warning { background-color: #ff9800; color: white; }
+
+        .ride-box {
+            text-align: left;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        .ride-box h3 {
+            color: #00e0ff;
+        }
+
+        .ride-box p, .ride-box li {
+            margin: 5px 0;
+        }
+
+        form {
+            margin-top: 10px;
+        }
+
+        .cancel-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .cancel-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-box">
+    <h2>Welcome, {{ user.email }}!</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <a href="{{ url_for('offer_ride') }}" class="btn">Offer a Ride</a>
+    <a href="{{ url_for('request_ride') }}" class="btn">Request a Ride</a>
+    <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+
+    {% if rides %}
+        <div class="ride-box">
+            <h3>Your Offered Rides</h3>
+            {% for ride in rides %}
+                <p><strong>From:</strong> {{ ride.from_location }}</p>
+                <p><strong>To:</strong> {{ ride.to_location }}</p>
+                <p><strong>Date:</strong> {{ ride.date }} | <strong>Time:</strong> {{ ride.time }}</p>
+                <p><strong>Seats Left:</strong> {{ ride.seats }}</p>
+                <p><strong>Provider:</strong> {{ ride.user.email }} ({{ ride.user.institution or 'N/A' }})</p>
+
+                {% if ride.bookings %}
+                    <h4>Booked By:</h4>
+                    <ul>
+                        {% for booking in ride.bookings %}
+                            <li>{{ booking.user.email }} ({{ booking.user.institution or "No institution" }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p><em>No bookings yet.</em></p>
+                {% endif %}
+                <hr style="border-color: #ccc;">
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if bookings %}
+        <div class="ride-box">
+            <h3>Your Booked Rides</h3>
+            {% for booking in bookings %}
+                <p><strong>From:</strong> {{ booking.ride.from_location }}</p>
+                <p><strong>To:</strong> {{ booking.ride.to_location }}</p>
+                <p><strong>Date:</strong> {{ booking.ride.date }} | <strong>Time:</strong> {{ booking.ride.time }}</p>
+                <p><strong>Provider:</strong> {{ booking.ride.user.email }} ({{ booking.ride.user.institution or 'N/A' }})</p>
+
+                <form action="{{ url_for('cancel_booking', booking_id=booking.id) }}" method="POST">
+                    <button type="submit" class="cancel-btn">Cancel Booking</button>
+                </form>
+
+                <hr style="border-color: #ccc;">
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
